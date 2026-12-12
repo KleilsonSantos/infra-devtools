@@ -28,7 +28,7 @@ fi
 # Create .env file if it doesn't exist
 print_message "Setting up .env file..."
 if [ ! -f $BASE_DIR/.env ]; then
-  cp $BASE_DIR/.env.development $BASE_DIR/.env.default
+  cp $BASE_DIR/.env.example $BASE_DIR/.env
   echo "✅ .env file created based on .env.example. Please edit it to adjust environment variables."
 else
   echo "✅ .env file already exists. No action needed."

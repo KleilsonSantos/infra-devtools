@@ -11,6 +11,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Agent contract: `AGENTS.md` compatibility bridge + `.github/muse-instructions.md` pointing to ADRs/guides/Cursor rule (#149)
 
 ### Changed
+- Env template renamed `.env.development` → `.env.example` (same 45 empty keys); live references updated and `setup.sh` now copies to `.env`, matching its message (#152)
 - PR Validation Checks UI names: English, drop `Opção 3` / `Teste N` ordinals; required contexts → `Protocol gate`, `Issue link`, `Version SSOT`, `PR base policy` (#115)
 - Issue-first delivery rule for agents (`.cursor/rules/issue-first-delivery.mdc`) + delivery-automation note (#117)
 

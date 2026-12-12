@@ -214,8 +214,8 @@ make version-check    # → ./scripts/version.sh check
 ### ❌ Erro: ".env file not found"
 
 ```bash
-# Solução: Copie .env.development
-cp .env.development .env
+# Solução: Copie .env.example
+cp .env.example .env
 nano .env  # Configure conforme necessário
 ```
 

@@ -69,9 +69,9 @@ Para relatar vulnerabilidades de segurança:
 This repository is a **local Docker Compose DevOps kit**. Default posture assumes a single-developer laptop. It is **not** production-hardened. Published Compose ports bind on all interfaces unless you override them; Vault local config disables TLS on purpose (`vault/config/vault-config.hcl`).
 
 ### 🔐 Credential Management
-- `.env` gitignored; `.env.development` is an empty tracked template
+- `.env` gitignored; `.env.example` is an empty tracked template
 - Local Vault (file backend) with init/seed scripts; root/unseal files under `target/vault-dev-*.txt` (gitignored)
-- PR CI validates `.env.development` **template presence** only (does not inject live secrets)
+- PR CI validates `.env.example` **template presence** only (does not inject live secrets)
 - Optional Base64 encode helper for GitHub secrets (`scripts/encode-env.sh`) — operator-managed
 
 ### 🗂️ File System Security
@@ -215,7 +215,7 @@ Before production deployment:
 ## 📚 Security Best Practices
 
 ### For Contributors
-1. **Never commit secrets** - Use `.env.development` for templates
+1. **Never commit secrets** - Use `.env.example` for templates
 2. **Follow conventional commits** - Maintain clear audit trail
 3. **Run security tests** - Execute `make lint-bandit` before committing
 4. **Use provided tools** - Leverage pre-commit hooks and linters

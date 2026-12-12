@@ -168,8 +168,7 @@ Esta seção destaca os principais componentes já implementados e funcionando n
 ├── src/
 │   ├── tests/               # Testes automatizados
 │   └── utils/               # Utilitários (ex: convert_junit_to_sonar.py)
-├── .env.example             # Exemplo de variáveis de ambiente
-├── [.env.development](http://_vscodecontentref_/2)         # Variáveis para ambiente de desenvolvimento
+├── .env.example             # Template de variáveis de ambiente (valores vazios)
 ├── .prettierrc              # Configuração do Prettier
 ├── .prettierignore          # Arquivos ignorados pelo Prettier
 ├── .eslintrc.json           # Configuração do ESLint
@@ -226,7 +225,7 @@ cd infra-devtools
 ### ⚙️ Configure seu ambiente (.env)
 
 ```bash
-cp .env.development .env
+cp .env.example .env
 nano .env
 ```
 
@@ -255,7 +254,7 @@ cd infra-devtools
 ### ⚙️ Configure seu ambiente (.env)
 
 ```bash
-cp .env.development .env
+cp .env.example .env
 nano .env
 ```
 
@@ -727,7 +726,7 @@ UI: http://localhost:8200 — detalhes em [docs/guides/vault-local.md](./docs/gu
 
 ### Variáveis de Ambiente
 
-No `.env` (template: `.env.development`):
+No `.env` (template: `.env.example`):
 
 ```
 VAULT_ADDR=http://127.0.0.1:8200

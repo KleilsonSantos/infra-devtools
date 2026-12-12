@@ -418,7 +418,7 @@ python3 -m py_compile src/**/*.py
 ```bash
 # Verificar que arquivos essenciais não foram removidos/corrompidos
 test -f docker-compose.yml
-test -f .env.development
+test -f .env.example
 test -f Makefile
 test -f pytest.ini
 ```
@@ -604,7 +604,7 @@ npm run format    # Prettier formatting
 ### Segurança em Commits
 
 **❌ NUNCA commitar:**
-- Arquivos `.env` (exceto `.env.development` template)
+- Arquivos `.env` (exceto `.env.example` template)
 - Credentials (passwords, tokens, API keys)
 - Private keys (`.pem`, `.key`, `.p12`)
 - Database dumps com dados reais

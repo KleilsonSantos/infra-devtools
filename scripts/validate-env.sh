@@ -5,7 +5,7 @@
 # -------------------------------------------
 
 ENV_FILE=".env"
-EXAMPLE_FILE=".env.development"
+EXAMPLE_FILE=".env.example"
 
 echo "🔍 Validating .env using $EXAMPLE_FILE as reference..."
 
