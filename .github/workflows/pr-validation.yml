@@ -112,7 +112,7 @@ jobs:
         run: |
           critical_files=(
             "docker-compose.yml"
-            ".env.development"
+            ".env.example"
             "Makefile"
             "package.json"
             "pytest.ini"
@@ -246,9 +246,9 @@ jobs:
           # Do not call validate-env.sh here: under GITHUB_ACTIONS it currently
           # mis-handles ENV_FILE_B64 (sets it to the literal ".env") and would
           # corrupt an injected file. Tracked separately from #52.
-          test -f .env.development
-          grep -qE '^[A-Za-z_][A-Za-z0-9_]*=' .env.development
-          echo "OK .env.development template present with key assignments"
+          test -f .env.example
+          grep -qE '^[A-Za-z_][A-Za-z0-9_]*=' .env.example
+          echo "OK .env.example template present with key assignments"
 
   version-ssot:
     name: 'Version SSOT'
