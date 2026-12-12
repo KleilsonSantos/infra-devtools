@@ -7,6 +7,9 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+- Fixed `sonar-project.properties`: `sonar.python.version=3.11` typo corrected and duplicated inclusions/exclusions collapsed so Python sources are in scope, disjoint from tests (#150)
+
 ### Added
 - Agent contract: `AGENTS.md` compatibility bridge + `.github/muse-instructions.md` pointing to ADRs/guides/Cursor rule (#149)
 
