@@ -66,7 +66,7 @@ Para relatar vulnerabilidades de segurança:
 
 ### Trust boundary (read this first)
 
-This repository is a **local Docker Compose DevOps kit**. Default posture assumes a single-developer laptop. It is **not** production-hardened. Published Compose ports bind on all interfaces unless you override them; Vault local config disables TLS on purpose (`vault/config/vault-config.hcl`).
+This repository is a **local Docker Compose DevOps kit**. Default posture assumes a single-developer laptop. It is **not** production-hardened. Published Compose ports bind to localhost by default (`${HOST_BIND_ADDR:-127.0.0.1}`); set `HOST_BIND_ADDR=0.0.0.0` only as an explicit operator decision to expose them on all interfaces; Vault local config disables TLS on purpose (`vault/config/vault-config.hcl`).
 
 ### 🔐 Credential Management
 - `.env` gitignored; `.env.development` is an empty tracked template
@@ -127,7 +127,7 @@ This repository is a **local Docker Compose DevOps kit**. Default posture assume
 This project is designed for **local development environments** and includes:
 
 - Operator-supplied credentials via `.env` (template is empty)
-- Service ports published on the Docker host (default bind is all interfaces — restrict with firewall or `127.0.0.1:` binds)
+- Service ports published on the Docker host (default bind is `127.0.0.1` via `HOST_BIND_ADDR`; widening to `0.0.0.0` is an explicit operator decision)
 - HTTP (not HTTPS) between kit services; Vault TLS disabled locally on purpose
 - Portainer only when explicitly started with Compose profile `tools`
 
