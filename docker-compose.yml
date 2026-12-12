@@ -57,8 +57,8 @@ services:
     container_name: infra-default-mailhog
     restart: always
     ports:
-      - '1025:1025' # SMTP
-      - '8025:8025' # Web UI
+      - "${HOST_BIND_ADDR:-127.0.0.1}:1025:1025" # SMTP
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8025:8025" # Web UI
     volumes:
       - infra-default-mailhog_data:/mail
     networks:
@@ -73,7 +73,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '27017:27017'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
@@ -87,7 +87,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '8081:8081'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8081:8081"
     environment:
       ME_CONFIG_MONGODB_SERVER: ${ME_CONFIG_MONGODB_SERVER}
       ME_CONFIG_MONGODB_PORT: ${ME_CONFIG_MONGODB_PORT}
@@ -111,7 +111,7 @@ services:
     command:
       - --mongodb.uri=mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongo:27017
     ports:
-      - '9216:9216'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9216:9216"
     networks:
       - infra-default-shared-net
     depends_on:
@@ -126,7 +126,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '5432:5432'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:5432:5432"
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -145,7 +145,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '8088:80'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8088:80"
     depends_on:
       - postgres
     environment:
@@ -167,7 +167,7 @@ services:
     environment:
       DATA_SOURCE_NAME: 'postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable'
     ports:
-      - '9187:9187'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9187:9187"
     depends_on:
       - postgres
     networks:
@@ -187,7 +187,7 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
-      - '3306:3306'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:3306:3306"
     volumes:
       - infra-default-mysql_data:/var/lib/mysql
     networks:
@@ -208,7 +208,7 @@ services:
       PMA_USER: ${MYSQL_USER}
       PMA_PASSWORD: ${PMA_PASSWORD}
     ports:
-      - '8082:80'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8082:80"
     depends_on:
       - mysql
     networks:
@@ -226,7 +226,7 @@ services:
       # Compose DNS service name (must match `mysql` service; not container_name)
       DATA_SOURCE_NAME: ${MYSQL_USER}:${MYSQL_PASSWORD}@tcp(mysql:3306)/
     ports:
-      - '9104:9104'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9104:9104"
     networks:
       - infra-default-shared-net
     depends_on:
@@ -258,7 +258,7 @@ services:
     depends_on:
       - postgres
     ports:
-      - '8099:8080'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8099:8080"
     command:
       - start
     networks:
@@ -279,7 +279,7 @@ services:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - ./alerts.yml:/etc/prometheus/alerts.yml
     ports:
-      - '9090:9090'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9090:9090"
     networks:
       - infra-default-shared-net
 
@@ -292,7 +292,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '3001:3000'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:3001:3000"
     volumes:
       - infra-default-grafana-storage:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning
@@ -314,7 +314,7 @@ services:
     image: prom/blackbox-exporter:v0.25.0
     container_name: infra-default-blackbox-exporter
     ports:
-      - '9115:9115'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9115:9115"
     volumes:
       - ./blackbox.yml:/etc/blackbox_exporter/config.yml
     networks:
@@ -329,7 +329,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '8080:8080'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8080:8080"
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
@@ -347,7 +347,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '9100:9100'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9100:9100"
     networks:
       - infra-default-shared-net
 
@@ -360,7 +360,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '9000:9000'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9000:9000"
     environment:
       SONAR_JDBC_URL: ${SONAR_JDBC_URL}
       SONAR_JDBC_USERNAME: ${SONAR_JDBC_USERNAME}
@@ -386,7 +386,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '9001:9000'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9001:9000"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - infra-default-portainer_data:/data
@@ -407,8 +407,8 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBIT_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD}
     ports:
-      - '5672:5672'
-      - '15672:15672'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:5672:5672"
+      - "${HOST_BIND_ADDR:-127.0.0.1}:15672:15672"
     volumes:
       - infra-default-rabbitmq_data:/var/lib/rabbitmq
     healthcheck:
@@ -435,7 +435,7 @@ services:
       RABBIT_PORT: ${RABBIT_PORT}
       RABBIT_CAPACITIES: true
     ports:
-      - '9419:9419'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9419:9419"
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -449,7 +449,7 @@ services:
     env_file: .env
     restart: always
     ports:
-      - '6379:6379'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:6379:6379"
     volumes:
       - infra-default-redis_data:/data
     networks:
@@ -463,7 +463,7 @@ services:
     container_name: infra-default-redisinsight
     restart: always
     ports:
-      - '8083:5540'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8083:5540"
     volumes:
       - infra-default-redisinsight_data:/usr/src/app/redisinsight/api/dist
     user: '1000:1000'
@@ -483,7 +483,7 @@ services:
     environment:
       REDIS_ADDR: ${REDIS_ADDR}
     ports:
-      - '9121:9121'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9121:9121"
     networks:
       - infra-default-shared-net
     depends_on:
@@ -497,7 +497,7 @@ services:
     container_name: infra-default-users-api
     restart: always
     ports:
-      - '8089:8089'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8089:8089"
     volumes:
       - infra-default-users-api_data:/data/db
     networks:
@@ -513,7 +513,7 @@ services:
     volumes:
       - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
     ports:
-      - '9093:9093'
+      - "${HOST_BIND_ADDR:-127.0.0.1}:9093:9093"
     networks:
       - infra-default-shared-net
 
@@ -525,7 +525,7 @@ services:
     container_name: infra-default-webhook-listener
     restart: always
     ports:
-      - "5001:5001"
+      - "${HOST_BIND_ADDR:-127.0.0.1}:5001:5001"
     environment:
       RABBIT_QUEUE: ${RABBIT_QUEUE}
       RABBIT_USER: ${RABBIT_USER}
@@ -545,7 +545,7 @@ services:
     image: hashicorp/vault:1.18.4
     container_name: infra-default-vault
     ports:
-      - "8200:8200"
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8200:8200"
     environment:
       VAULT_ADDR: ${VAULT_ADDR:-http://127.0.0.1:8200}
       # Unused for `vault server -config=...` (not -dev). Kept for env template compatibility.
@@ -564,7 +564,7 @@ services:
     image: kleilsonsantos/eureka-server:latest
     container_name: infra-default-eureka-server
     ports:
-      - "8761:8761"
+      - "${HOST_BIND_ADDR:-127.0.0.1}:8761:8761"
     restart: always
     networks:
       - infra-default-shared-net

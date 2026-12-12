@@ -7,13 +7,17 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+- Fixed `sonar-project.properties`: `sonar.python.version=3.11` typo corrected and duplicated inclusions/exclusions collapsed so Python sources are in scope, disjoint from tests (#150)
+
 ### Added
 - Agent contract: `AGENTS.md` compatibility bridge + `.github/muse-instructions.md` pointing to ADRs/guides/Cursor rule (#149)
 
 ### Changed
-- Env template renamed `.env.development` → `.env.example` (same 45 empty keys); live references updated and `setup.sh` now copies to `.env`, matching its message (#152)
+- Published Compose ports now bind to localhost by default via `${HOST_BIND_ADDR:-127.0.0.1}` (30 mappings); `HOST_BIND_ADDR=0.0.0.0` documented in SECURITY.md as explicit override (#151)
 - PR Validation Checks UI names: English, drop `Opção 3` / `Teste N` ordinals; required contexts → `Protocol gate`, `Issue link`, `Version SSOT`, `PR base policy` (#115)
 - Issue-first delivery rule for agents (`.cursor/rules/issue-first-delivery.mdc`) + delivery-automation note (#117)
+- Env template renamed `.env.development` → `.env.example` (empty keys, including `HOST_BIND_ADDR`); live references updated and `setup.sh` now copies to `.env`, matching its message (#152)
 
 ## [1.3.10] - 2026-10-08
 
